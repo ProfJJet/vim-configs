@@ -1,0 +1,23 @@
+snippet """ "A python docstring" b
+"""
+$0
+"""
+endsnippet
+
+snippet trans "A child of a transaction class" b
+class $1(TimeStampedModel):
+    transaction = models.OneToOneField(
+        Transaction,
+        on_delete=models.CASCADE,
+    )
+
+    $0
+
+    def __str__(self):
+        return f"$2 {self.created}"
+
+    class Meta:
+        ordering = ["-created"]
+        verbose_name = "${2}"
+        verbose_name_plural = "$3"
+endsnippet

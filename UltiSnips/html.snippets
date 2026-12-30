@@ -1,0 +1,25 @@
+snippet < "A HTML Tag" b
+<${1:div}>
+  ${2:${VISUAL}}
+</${1/(\w+).*/$1/}> $0
+endsnippet
+
+snippet i "A inline HTML Tag" w
+<${1:div}>${2:${VISUAL}}</${1/(\w+).*/$1/}>$0
+endsnippet
+
+
+snippet template "A Basic HTML template" b
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial_scale=1.0">
+  <meta http-equiv="X-UA-Compatibile" content="ie=edge">
+  <title>${1:Document}</title>
+</head>
+<body>
+  $0
+</body>
+</html>
+endsnippet

@@ -1,0 +1,284 @@
+global !p
+texIgnoreMathZones = ['texMathText']
+texMathZones = ['texMathZone' + x for x in ['A', 'AS', 'B', 'BS', 'C', 'CS',
+'D', 'DS', 'E', 'ES', 'F', 'FS', 'G', 'GS', 'H', 'HS', 'I', 'IS', 'J', 'JS',
+'K', 'KS', 'L', 'LS', 'DS', 'V', 'W', 'X', 'Y', 'Z', 'AmsA', 'AmsB', 'AmsC',
+'AmsD', 'AmsE', 'AmsF', 'AmsG', 'AmsAS', 'AmsBS', 'AmsCS', 'AmsDS', 'AmsES',
+'AmsFS', 'AmsGS' ]]
+
+texMathZoneIds = vim.eval('map('+str(texMathZones)+", 'hlID(v:val)')")
+texIgnoreMathZoneIds = vim.eval('map('+str(texIgnoreMathZones)+", 'hlID(v:val)')")
+
+def isMath():
+	currentIds = vim.eval("synstack(line('.'), col('.') - (col('.')==1 ? 0 : 1))")
+	for i in reversed(currentIds):
+		if i in texIgnoreMathZoneIds: return False
+		if i in texMathZoneIds: return True
+	return False
+endglobal
+
+snippet template "Full Template" b
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[top=1in, bottom=1in, left=1in, right=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{scrextend}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{mathtools}
+\usepackage{float}
+%\usepackage{gensymb}
+\usepackage[table]{xcolor}
+%\usepackage{transparent}
+\usepackage{pdfpages}
+\usepackage{tabulary}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+% For Inkscape and Screenshots
+\usepackage{import}
+\newcommand{\incfig}[2][1]{\def\svgwidth{#1\columnwidth}\import{./figures/}{#2.pdf_tex}}
+\newcommand{\incscn}[2][1]{\includegraphics[width=#1\columnwidth]{./screenshots/#2.png}} 
+
+% For Code Blocks
+\usepackage[outputdir=outputs, cache=false]{minted}
+\definecolor{lightgrey}{gray}{0.9}
+\usemintedstyle{friendly}
+
+% For more nested heading sections
+\usepackage{titlesec}
+\setcounter{tocdepth}{5}
+\setcounter{secnumdepth}{5}
+\titleformat{\paragraph} {\normalfont\normalsize\bfseries}{\theparagraph}{1em}{}
+\titlespacing*{\paragraph} {0pt}{3.25ex plus 1ex minus .2ex}{1.5ex plus .2ex}
+\titleformat{\subparagraph} {\normalfont\normalsize\bfseries}{\thesubparagraph}{1em}{}
+\titlespacing*{\subparagraph} {0pt}{3.25ex plus 1ex minus .2ex}{1.5ex plus .2ex}
+
+\parindent 0ex 
+\pagestyle{fancy}
+\fancyhead{}
+\fancyfoot{}
+\fancyfoot[C]{\thepage}
+
+
+\begin{document}
+
+$0
+
+\end{document}
+endsnippet
+
+snippet basic "Basic Template" b
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[top=1in, bottom=1in, left=1in, right=1in]{geometry}
+\usepackage{scrextend}
+
+\begin{document}
+
+$0
+
+\end{document}
+endsnippet
+
+snippet '(\\)?b(egin)?' "begin{} and end{}" br
+\begin{${1:something}}
+${0:${VISUAL}}
+\end{$1}
+endsnippet
+
+snippet '(\\)?mini(page)?' "minipage" br
+\begin{minipage}{0.${1:5}\textwidth}
+${2:${VISUAL}}
+\end{minipage} $0
+endsnippet
+
+snippet var "Displaying variable descriptions" i
+\left |
+\begin{array}{ll}
+  $0
+\end{array}\right.
+
+endsnippet
+
+context "isMath()"
+snippet % "Percent sign" iA
+\%$0
+endsnippet
+
+context "isMath()"
+snippet Re "Real Numbers" i
+\mathbb{R}$0
+endsnippet
+# context "not minted()"
+# context "not isMath()"
+# snippet _ "Underscore" iA
+# \_$0
+# endsnippet
+
+context "not isMath()"
+snippet '(\\)?int' "Indentation" br
+\begin{addmargin}[2em]{0em}
+${0:${VISUAL}}
+\end{addmargin}
+endsnippet
+
+snippet c "colored font" w 
+\textcolor{$1}{${2:${VISUAL}}}$0
+endsnippet
+
+snippet bf "bold font" w 
+\textbf{${1:${VISUAL}}}$0
+endsnippet
+
+snippet it "italics" w 
+\textit{${1:${VISUAL}}}$0
+endsnippet
+
+snippet un "underline" w 
+\underline{${1:${VISUAL}}}$0
+endsnippet
+
+context "isMath()"
+snippet ^ "Superscript" iA
+^{${1:${VISUAL}}}$0
+endsnippet
+
+context "isMath()"
+snippet _ "Subscript" iA
+_{${1:${VISUAL}}}$0
+endsnippet
+
+context "isMath()"
+snippet // "Fraction" iA
+\\frac{${1:${VISUAL}}}{$2}$0
+endsnippet
+
+context "isMath()"
+snippet '(\d+)/' "Fraction" wrA
+\\frac{`!p snip.rv = match.group(1)`}{$1}$0
+endsnippet
+
+context "isMath()"
+snippet t "text" w
+\\text{${1:${VISUAL}}}$0
+endsnippet
+
+context "isMath()"
+snippet bu "bar u" iA
+\bar u$0
+endsnippet
+
+context "isMath()"
+snippet bv "bar v" iA
+\bar v$0
+endsnippet
+
+snippet $ "Inline Math" w
+$${1:${VISUAL}}$$0
+endsnippet
+
+context "not isMath()"
+snippet dm "Math" w
+\[
+$1
+\] $0
+endsnippet
+
+snippet ic "Adds inline code" w
+\mintinline[bgcolor=lightgrey]{${1:c++}}{${2:${VISUAL}}}$0
+endsnippet
+
+snippet sudocode "Adds a sudocode block" b
+\begin{minted}[bgcolor=blue!10]{${1:java}}
+${0:${VISUAL}}
+\end{minted}
+endsnippet
+
+snippet code "Adds a code block" b
+\begin{minted}[bgcolor=lightgrey]{${1:c++}}
+${0:${VISUAL}}
+\end{minted}
+endsnippet
+
+snippet *  "Adds a  list" b
+\begin{itemize}
+  \item ${0:${VISUAL}}
+\end{itemize}
+endsnippet
+
+global !p
+def create_matrix(snip):
+	r = int(''.join(s for s in snip.buffer[snip.line].split('Mat')[1].split(',')[1] if s.isdigit()))
+	c = int(''.join(s for s in snip.buffer[snip.line].split('Mat')[1].split(',')[0] if s.isdigit()))
+	output = snip.buffer[snip.line].split('Mat')[0] + '\\begin{pmatrix}\n'
+	snip.buffer[snip.line] = ''
+	for x in range(1, r*c+1, r):
+		output += '& '.join([f'${i} ' for i in range(x,x+r)]) + '\\\\\\\\\n'
+	output += '\\end{pmatrix}$0'
+	snip.expand_anon(output)
+
+def create_table(snip):
+	num_cols = int(''.join(s for s in snip.buffer[snip.line] if s.isdigit()))
+	snip.buffer[snip.line] = ''
+	final_str = "\\begin{tabular}{|" + "c|"*num_cols + "}\n\\\\hline\n"
+	final_str += ' & '.join([f'${1+i}' for i in range(num_cols-1)])+" & $0 \\\\\\\\\\\\hline"
+	final_str += "\n\\end{tabular}"
+	snip.expand_anon(final_str)
+
+
+def create_big_table(snip):
+	num_cols = int(''.join(s for s in snip.buffer[snip.line] if s.isdigit()))
+	snip.buffer[snip.line] = ''
+	final_str = "\\begin{tabulary}{1.0\\textwidth}{|" + "C|"*num_cols + "}\n\\\\hline\n"
+	final_str += ' & '.join([f'${1+i}' for i in range(num_cols-1)])+" & $0 \\\\\\\\\\\\hline"
+	final_str += "\n\\end{tabulary}"
+	snip.expand_anon(final_str)
+
+def mathify_row(snip):
+	row = snip.buffer[snip.line]
+	snip.buffer[snip.line] = ''
+	row = row.replace('$', '\\$', 1)
+	row = row.replace(' \\\\\\hline', ' $0 \\$\\\\\\\\\\\\hline')
+	row = row.replace('& ', '${} \\$&\\$')
+	row = row.format(*[i+1 for i in range(row.count('&'))])
+	snip.expand_anon(row)
+
+def create_row(snip):
+	line = snip.buffer[snip.line]
+	num_cols = line.count('&')
+	snip.buffer[snip.line] = ''
+	final_str =  line.replace('\\','\\\\') + '\n' + ' & '.join([f'${1+i}' for i in range(num_cols)])+" & $0 \\\\\\\\\\\\hline"
+	snip.expand_anon(final_str)
+
+endglobal
+pre_expand "create_table(snip)"
+snippet "table(\d+)" "table" br
+endsnippet
+
+pre_expand "create_big_table(snip)"
+snippet "bigtable(\d+)" "big table" br
+endsnippet
+
+priority -5
+pre_expand "create_row(snip)"
+snippet '(.*)' "Table New Row" "(snip.column == len(snip.buffer[snip.line])-10) and re.match('(.* &)+( [^&]*)+ \\\\\\\\\\\\hline',snip.buffer[snip.line])" ier
+endsnippet
+
+priority -5
+pre_expand "create_row(snip)"
+snippet '(.*)' "Table New Row from math row" "(snip.column == len(snip.buffer[snip.line])-11) and re.match('(.* \\$&\\$)+( [^&]*)+ \\$\\\\\\\\\\\\hline',snip.buffer[snip.line])" ier
+endsnippet
+
+priority 10
+pre_expand "mathify_row(snip)"
+snippet $ "mathify table row" "re.match('\$([^$])*&(.)*\\\\\\\\\\\\hline',snip.buffer[snip.line])" be
+endsnippet
+
+context "isMath()"
+pre_expand "create_matrix(snip)"
+snippet 'Mat(\d+),(\d+)' "Matrix" wrA
+endsnippet
+

@@ -1,0 +1,35 @@
+# Ignore everything
+*
+
+# Unignore .gitignore and README
+!.gitignore
+!README.md
+
+# Unignore vimrc
+!vimrc
+
+# Unignore UltiSnips snippets
+!UltiSnips/
+!UltiSnips/*.snippets
+
+# Unignore ftplugins
+!ftplugin/
+!ftplugin/*
+
+# Unignore COC configs
+!coc-settings.json
+!coc-config.vim
+
+# Unignore custom colorschemes
+!colors/
+!colors/*
+
+# Unignore custom plugins
+!autoload/
+!autoload/codeOutput.vim
+!autoload/misc.vim
+
+# Unignore bible spelling dictionaries
+!spell/
+!spell/bible.utf-8.add
+!spell/bible.utf-8.add.spl

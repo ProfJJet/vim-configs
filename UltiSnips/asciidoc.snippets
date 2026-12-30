@@ -1,0 +1,44 @@
+global !p
+def create_table(snip):
+	num_cols = int(''.join(s for s in snip.buffer[snip.line] if s.isdigit()))
+
+	snip.buffer[snip.line] = ''
+
+	table = '[cols="${1:' + '1a, ' * (num_cols-1) + '1a}" stripes=${2:none}, grid=${2:none}, frame=${2:none}]\n'
+	table += '|===\n'
+	table += '$0\n'
+	table += '|===\n'
+	snip.expand_anon(table)
+endglobal
+
+
+
+snippet template "Full Template" b
+= ${1:`!p snip.rv = snip.fn.split('.')[0].replace('_', ' ').title()`}
+:toc: left
+:nofooter:
+:stem:
+:source-highlighter: rouge
+:imagesdir: ./Screenshots/
+
+$0
+endsnippet
+
+pre_expand "create_table(snip)"
+snippet "table(\d+)" "table" br
+endsnippet
+
+snippet code "Adds a code block" b
+[source, ${1:python}]
+----
+${0:${VISUAL}}
+----
+endsnippet
+
+snippet collapse "Adds a collapsible block" b
+.${1:Details}
+[%collapsible]
+====
+${0:${VISUAL}}
+====
+endsnippet
