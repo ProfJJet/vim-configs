@@ -24,6 +24,9 @@
 !colors/
 !colors/*
 
+# Unignore vim-plug (plugin manager)
+!autoload/plug.vim
+
 # Unignore custom plugins
 !autoload/
 !autoload/codeOutput.vim
